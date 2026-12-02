@@ -1344,7 +1344,12 @@ end
 
 local function WatchEnemyTeleportal(inst)
   local source = GetSource(inst)
-  if source ~= nil and source._owner ~= nil then
+
+  if not source then
+    return
+  end
+
+  if source._owner ~= nil then
     if source._owner.components.skilltreeupdater:IsActivated("zeta_metapimancer_shepherd_1") then
       inst:AddTag("crazy") -- to find shadow enemies
     else
