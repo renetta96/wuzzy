@@ -1349,6 +1349,10 @@ local function WatchEnemyTeleportal(inst)
     return
   end
 
+  if not source._container then
+    return
+  end
+
   if source._owner ~= nil then
     if source._owner.components.skilltreeupdater:IsActivated("zeta_metapimancer_shepherd_1") then
       inst:AddTag("crazy") -- to find shadow enemies
